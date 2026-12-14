@@ -1,31 +1,36 @@
-# My Portfolio
+# saar.
 
-Hi All,
-After a few versions I made, Here is my [portfolio](https://saarcohenn.github.io/portfolio) 😁.
-It took me a while to reach a point that I am satisfied enough with it, But finally, It happened.
-I will continue update it and add my new work as long as I can.
+My portfolio, rebuilt in 2026: a single page with the work I'm doing now and calm, purposeful motion.
 
-## Available Scripts
+## Run
 
-### `yarn`
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # static site in dist/
+```
 
-To initialize the to install all the dependencies, you need to run `yarn`
-Install yarn using Homebrew incase you use MacOS, Or read about it in the official Yarn [Website](https://yarnpkg.com/)
+## Edit content
 
-### `yarn start`
+Everything the page says is in [`src/content.ts`](src/content.ts): projects, about, experience and the tool list.
 
-Runs the app in the development mode.
+## How it moves
 
-### `yarn build`
+One curve (`cubic-bezier(0.22, 1, 0.36, 1)`) and a few durations, in [`src/motion.ts`](src/motion.ts).
 
-Builds the app for production to the `build` folder.
+- Hero lines rise from behind a mask on load.
+- Sections fade up once as they enter.
+- Project art drifts with a light parallax; a spotlight follows the pointer inside each cover.
+- Each cover is a live drawing of the idea: Osh.it smooths bi-monthly bills, Havana's modules update, Backstage reorders sections. Loops run only while on screen.
+- The About lead lights up word by word; the experience rail draws as you read.
+- The beat counter in the hero keeps a salsa count, on 1.
+- `prefers-reduced-motion` turns transforms and loops off.
 
-### `yarn deploy`
+## Deploy
 
-runs a deployment copy to GitHub Pages
+It's a static Vite build (`dist/`), so it runs on any static host.
 
-- For any other script you can always check package.json
+- **Cloudflare Pages / Netlify** (root domain): build command `npm run build`, output folder `dist`.
+- **GitHub Pages** (`/portfolio/` sub-path): `npm run deploy:gh-pages`.
 
-- 📫 How to reach me:
-  - In my [LinkedIn Profile](https://www.linkedin.com/in/saohen).
-  - My email Address: [saar.cohenn@gmail.com](saar.cohenn@gmail.com)
+Stack: Vite, React 19, TypeScript, [Motion](https://motion.dev).

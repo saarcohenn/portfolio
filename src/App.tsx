@@ -1,0 +1,29 @@
+import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Work from "./components/Work";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
+
+export default function App() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+
+  return (
+    // reducedMotion="user": transforms are dropped for people who ask for less motion.
+    <MotionConfig reducedMotion="user">
+      <motion.div className="progress" style={{ scaleX: progress }} aria-hidden />
+      <a className="skip" href="#work">Skip to work</a>
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <About />
+        <Experience />
+        <Contact />
+      </main>
+      <div className="grain" aria-hidden />
+    </MotionConfig>
+  );
+}
