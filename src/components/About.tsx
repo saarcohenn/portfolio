@@ -1,12 +1,12 @@
 import { about, stack } from "../content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
-import portrait from "../assets/saar.webp";
+import Avatar from "./Avatar";
 
 export default function About() {
   return (
     <section id="about" className="section wrap">
-      <SectionHead title="About" pose="salsa" />
+      <SectionHead title="About" />
       <div className="about">
         <div className="about__text">
           <Reveal as="p" className="about__lead">{about.lead}</Reveal>
@@ -24,9 +24,9 @@ export default function About() {
             </ul>
           </Reveal>
         </div>
-        <Reveal className="about__portrait">
-          <img src={portrait} alt="Saar Cohen, in profile, at a dance night" loading="lazy" width={720} height={720} />
-        </Reveal>
+        <div className="about__portrait">
+          <Avatar pose="salsa" className="avatar--about" />
+        </div>
       </div>
     </section>
   );
