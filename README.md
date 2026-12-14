@@ -1,5 +1,7 @@
 # saar.
 
+Live at **[saarcohen.dev](https://saarcohen.dev)**.
+
 My portfolio, rebuilt in 2026: a single page with the work I'm doing now and calm, purposeful motion.
 
 ## Run
@@ -30,7 +32,7 @@ One curve (`cubic-bezier(0.22, 1, 0.36, 1)`) and a few durations, in [`src/motio
 
 It's a static Vite build (`dist/`), so it runs on any static host.
 
-- **Cloudflare Pages / Netlify** (root domain): build command `npm run build`, output folder `dist`.
+- **Cloudflare Pages** (saarcohen.dev): connect this repo with build command `npm run build` and output folder `dist`. Every push to `master` deploys, and pull requests get preview URLs.
 - **GitHub Pages** (`/portfolio/` sub-path): `npm run deploy:gh-pages`.
 
 Stack: Vite, React 19, TypeScript, [Motion](https://motion.dev).
