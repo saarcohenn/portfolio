@@ -95,10 +95,10 @@ export const projects: Project[] = [
 
 export const about = {
   lead:
-    "I like systems that quietly carry a lot of weight: the page that has to render for millions, the queue that must not drop a job, the migration nobody should notice.",
+    "Most of my work is the unglamorous part of the web: caching, queues, schema migrations and deployment pipelines. More and more of it is LLMs too, wired into the tools editors use every day.",
   body: [
-    "For over seven years I've designed and owned production systems in Python. At Yedioth Tech I work on the platform behind Ynet and Calcalist: the CMS, the server-side page generator, the AWS services around them, and lately the layer that connects it all to LLMs.",
-    "Outside the day job I build self-hosted apps in TypeScript and React, made for Hebrew and English from the first line. Off the keyboard I teach salsa, which is how a dance club ended up running on my code.",
+    "Before Yedioth I spent two years at Marvell automating chip validation, and before that I led an IT and networking team in Unit 8200.",
+    "My side projects are small apps people run on their own machines, made for Hebrew and English. A Tel Aviv dance club runs its courses and events on one of them.",
   ],
 };
 
@@ -147,13 +147,6 @@ export const experience: Role[] = [
     detail:
       "Commanded a 10-person team responsible for mission-critical infrastructure, and led a 4-person rapid-response unit that kept it at 100% uptime.",
   },
-];
-
-export const stats = [
-  { value: 2, suffix: "M+", label: "page requests a day on systems I own" },
-  { value: 90, suffix: "%", label: "less page generation time after the caching rework" },
-  { value: 100, suffix: "+", label: "editorial hours saved every week by the GenAI layer" },
-  { value: 0, suffix: "", label: "minutes of downtime moving every team to Docker" },
 ];
 
 export const stack = [
