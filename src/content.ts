@@ -112,10 +112,10 @@ export type Role = {
 export const experience: Role[] = [
   {
     when: "2021 – Now",
-    title: "Senior backend & infrastructure engineer",
+    title: "Senior software engineer",
     place: "YIT · Yedioth Tech",
     detail:
-      "The platform behind Ynet and Calcalist: content management, page generation, AWS services and GenAI.",
+      "Backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
     points: [
       "Own Tamka, the Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
       "Led the company-wide move from VMware to Docker and AWS ECR, with new CI/CD for every team and zero production downtime",
