@@ -13,7 +13,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section wrap">
-      <SectionHead title="Experience" />
+      <SectionHead title="Experience" pose="laptop" />
       <ol ref={ref} className="timeline">
         {/* The rail draws itself as you read down. */}
         <motion.span className="timeline__rail" style={{ scaleY: scrollYProgress }} aria-hidden />

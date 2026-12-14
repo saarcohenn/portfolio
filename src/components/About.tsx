@@ -6,7 +6,7 @@ import portrait from "../assets/saar.webp";
 export default function About() {
   return (
     <section id="about" className="section wrap">
-      <SectionHead title="About" />
+      <SectionHead title="About" pose="salsa" />
       <div className="about">
         <div className="about__text">
           <Reveal as="p" className="about__lead">{about.lead}</Reveal>

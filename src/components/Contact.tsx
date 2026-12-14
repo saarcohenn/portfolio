@@ -1,13 +1,17 @@
 import { profile } from "../content";
 import Reveal from "./Reveal";
 import SwapLink from "./SwapLink";
+import Avatar from "./Avatar";
 
 export default function Contact() {
   const year = new Date().getFullYear();
   return (
     <section id="contact" className="contact wrap">
       <Reveal>
-        <h2 className="section-head__title">Get in touch</h2>
+        <div className="contact__head">
+          <Avatar pose="portrait" className="avatar--contact" />
+          <h2 className="section-head__title">Get in touch</h2>
+        </div>
         <p className="contact__text">Email is the best way to reach me.</p>
       </Reveal>
       <Reveal className="contact__actions" delay={0.08}>

@@ -3,6 +3,7 @@ import { dur, ease } from "../motion";
 import { profile } from "../content";
 import BeatCounter from "./BeatCounter";
 import SwapLink from "./SwapLink";
+import Avatar from "./Avatar";
 
 export default function Hero() {
   return (
@@ -13,6 +14,7 @@ export default function Hero() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: dur.base, ease }}
     >
+      <Avatar pose="wave" className="avatar--hero" />
       <h1 className="hero__name">{profile.name}</h1>
       <p className="hero__intro">
         Backend engineer in Tel Aviv. At Yedioth Tech I work on the systems behind Ynet and Calcalist, two of Israel&apos;s largest news sites, mostly in
