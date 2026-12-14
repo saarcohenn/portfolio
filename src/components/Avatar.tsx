@@ -13,7 +13,7 @@ const alt: Record<Pose, string> = {
 
 // Poses that have a looping clip in public/avatar/<pose>.mp4 (and .webm).
 // Add a pose here once its clip is in place; others show the still image.
-const clips: Partial<Record<Pose, true>> = {};
+const clips: Partial<Record<Pose, true>> = { salsa: true };
 
 // A round avatar that pops up into its circle the first time it scrolls into view.
 export default function Avatar({ pose, className = "" }: { pose: Pose; className?: string }) {
