@@ -133,11 +133,11 @@ export const experience: Role[] = [
       "Automated Python and Cython validation suites for chip and control-pipe features that removed 95% of manual testing, and owned board pipeline features end to end.",
   },
   {
-    when: "2016 – 2023",
+    when: "2016 – 2022",
     title: "B.Sc. Computer Science, and two certifications",
     place: "HIT · AWS · John Bryce",
     detail:
-      "B.Sc. from Holon Institute of Technology (GPA 90), Architecting on AWS (2022, grade 100), Data Science & Full Stack (2023, grade 100).",
+      "B.Sc. from Holon Institute of Technology (GPA 90), Data Science & Full Stack at John Bryce (2021, grade 100), Architecting on AWS (2022, grade 100).",
   },
   {
     when: "2012 – 2015",
