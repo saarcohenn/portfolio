@@ -38,37 +38,31 @@ export default function Avatar({ pose, className = "" }: { pose: Pose; className
     <motion.span
       ref={ref}
       className={`avatar ${className}`}
-      initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+      initial={reduce ? false : { scale: 0.92, opacity: 0 }}
       animate={on ? { scale: 1, opacity: 1 } : undefined}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       {useClip ? (
-        <motion.video
+        <video
           ref={vref}
-          poster={`${base}.webp`}
+          poster={`${base}-poster.webp`}
           muted
           loop
           playsInline
           preload="metadata"
           aria-label={alt[pose]}
-          initial={{ y: "35%" }}
-          animate={on ? { y: "0%" } : undefined}
-          transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.08 }}
         >
           <source src={`${base}.webm`} type="video/webm" />
           <source src={`${base}.mp4`} type="video/mp4" />
-        </motion.video>
+        </video>
       ) : (
-        <motion.img
+        <img
           src={`${base}.webp`}
           alt={alt[pose]}
           width={432}
           height={432}
           loading={pose === "wave" ? "eager" : "lazy"}
           decoding="async"
-          initial={reduce ? false : { y: "35%" }}
-          animate={on ? { y: "0%" } : undefined}
-          transition={{ type: "spring", stiffness: 200, damping: 16, delay: 0.08 }}
         />
       )}
     </motion.span>
