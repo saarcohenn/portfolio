@@ -1,5 +1,6 @@
 import { profile } from "../content";
 import Reveal from "./Reveal";
+import SwapLink from "./SwapLink";
 
 export default function Contact() {
   const year = new Date().getFullYear();
@@ -14,14 +15,17 @@ export default function Contact() {
           {profile.email}
         </a>
         <div className="contact__links">
-          <a className="link" href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a className="link" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="link" href={import.meta.env.BASE_URL + profile.resume} target="_blank" rel="noreferrer">Resume (PDF)</a>
+          <SwapLink label="GitHub" hover="GitHub ↗" href={profile.links.github} target="_blank" rel="noreferrer" />
+          <SwapLink label="LinkedIn" hover="LinkedIn ↗" href={profile.links.linkedin} target="_blank" rel="noreferrer" />
+          <SwapLink label="Resume (PDF)" hover="Download ↓" href={import.meta.env.BASE_URL + profile.resume} target="_blank" rel="noreferrer" />
         </div>
       </Reveal>
       <footer className="footer">
         <span>© {year} {profile.name}</span>
-        <a className="link" href="https://github.com/saarcohenn/portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+        <span className="footer__end">
+          <a className="link" href="https://github.com/saarcohenn/portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+          <SwapLink label="Back to top ↑" hover="Back to top ↑" href="#top" />
+        </span>
       </footer>
     </section>
   );

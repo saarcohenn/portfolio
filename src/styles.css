@@ -1038,3 +1038,60 @@ main,
     animation: none;
   }
 }
+
+/* Odometer-style years in the timeline */
+.roll {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll__col {
+  display: flex;
+  flex-direction: column;
+  height: 1000%;
+}
+.roll__col > span {
+  height: 10%;
+  display: block;
+}
+
+/* Hover label swap on text links */
+.swap {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-decoration: none;
+}
+.swap > span {
+  grid-area: 1 / 1;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  padding-bottom: 6px;
+  margin-bottom: -6px;
+  transition: transform 0.4s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.swap:hover > span {
+  text-decoration-color: currentColor;
+}
+.swap > .swap__b {
+  transform: translateY(110%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .swap:hover > .swap__a,
+  .swap:focus-visible > .swap__a {
+    transform: translateY(-110%);
+  }
+  .swap:hover > .swap__b,
+  .swap:focus-visible > .swap__b {
+    transform: none;
+  }
+}
+
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}

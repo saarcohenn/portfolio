@@ -4,6 +4,7 @@ import { experience } from "../content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 import PipelineDiagram from "./PipelineDiagram";
+import RollingYear from "./RollingYear";
 
 
 export default function Experience() {
@@ -18,7 +19,7 @@ export default function Experience() {
         <motion.span className="timeline__rail" style={{ scaleY: scrollYProgress }} aria-hidden />
         {experience.map((r) => (
           <Reveal as="li" key={r.title + r.when} className="timeline__item">
-            <span className="mono timeline__when">{r.when}</span>
+            <RollingYear className="mono timeline__when" text={r.when} />
             <div>
               <h3 className="timeline__title">
                 {r.title} <span className="timeline__place">· {r.place}</span>
