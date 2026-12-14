@@ -5,9 +5,9 @@ import BeatCounter from "./BeatCounter";
 
 // Each line slides up from behind its own mask.
 const lines: React.ReactNode[] = [
-  <>I build software</>,
+  <>I build backends</>,
   <>
-    people run <em className="serif accent">themselves.</em>
+    that serve <em className="serif accent">millions.</em>
   </>,
 ];
 
@@ -23,7 +23,7 @@ export default function Hero() {
         <span className="dot" aria-hidden /> {profile.name} · {profile.role}
       </motion.p>
 
-      <h1 className="hero__title" aria-label="I build software people run themselves.">
+      <h1 className="hero__title" aria-label="I build backends that serve millions.">
         {lines.map((line, i) => (
           <span className="mask" key={i} aria-hidden>
             <motion.span
@@ -45,12 +45,12 @@ export default function Hero() {
         transition={{ duration: dur.base, ease, delay: 0.55 }}
       >
         <p className="hero__lede">
-          Full-stack engineer in Tel Aviv. Self-hosted, privacy-first apps in TypeScript, React and Node,
-          built for Hebrew and English from the first line. Unit 8200 alumnus and salsa instructor.
+          Senior backend & infrastructure engineer at Yedioth Tech, behind Ynet and Calcalist. Python, AWS and GenAI
+          by day; self-hosted TypeScript apps after hours. Unit 8200 alumnus and salsa instructor.
         </p>
         <div className="hero__aside">
           <BeatCounter />
-          <a className="btn" href="#work">
+          <a className="btn" href="#experience">
             See the work <span aria-hidden>↓</span>
           </a>
         </div>

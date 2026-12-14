@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Saar Cohen",
-  role: "Full-stack engineer",
+  role: "Senior backend & infrastructure engineer",
   location: "Tel Aviv",
   timeZone: "Asia/Jerusalem",
   email: "saar.cohenn@gmail.com",
@@ -94,10 +94,10 @@ export const projects: Project[] = [
 
 export const about = {
   lead:
-    "I write software that people run themselves. One container, one database file, and your data stays on your own machine.",
+    "I like systems that quietly carry a lot of weight: the page that has to render for millions, the queue that must not drop a job, the migration nobody should notice.",
   body: [
-    "I care about apps that solve a real, everyday problem well, in Hebrew and English, right-to-left included. Before that I served in Unit 8200 and worked in the Israeli high-tech industry, building test and management systems for communication hardware.",
-    "Off the keyboard I teach salsa, which is how a dance club ended up running on my code.",
+    "For over seven years I've designed and owned production systems in Python. At Yedioth Tech I work on the platform behind Ynet and Calcalist: the CMS, the server-side page generator, the AWS services around them, and lately the layer that connects it all to LLMs.",
+    "Outside the day job I build self-hosted apps in TypeScript and React, made for Hebrew and English from the first line. Off the keyboard I teach salsa, which is how a dance club ended up running on my code.",
   ],
 };
 
@@ -106,52 +106,68 @@ export type Role = {
   title: string;
   place: string;
   detail: string;
+  points?: string[];
 };
 
-// TODO: refresh from Saar's current resume.
 export const experience: Role[] = [
   {
-    when: "Now",
-    title: "Full-stack engineer",
-    place: "Independent · open source",
+    when: "2021 – Now",
+    title: "Senior backend & infrastructure engineer",
+    place: "YIT · Yedioth Tech",
     detail:
-      "Building Osh.it and TripPlanner in the open, and Havana Hub for a Tel Aviv dance club.",
+      "The platform behind Ynet and Calcalist: content management, page generation, AWS services and GenAI.",
+    points: [
+      "Own Tamka, the Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
+      "Led the company-wide move from VMware to Docker and AWS ECR, with new CI/CD for every team and zero production downtime",
+      "Built a provider-agnostic GenAI layer for the CMS: summaries, SEO, spell checking and tags, saving editors 100+ hours a week",
+      "Built Data Sage, a schema migration platform across PostgreSQL, OracleDB and MongoDB that cut maintenance time by 70%",
+      "Designed a secure file submission pipeline for investigative reporters, and event-driven queues on RabbitMQ",
+      "Mentor junior and mid-level engineers",
+    ],
   },
   {
-    when: "2019 – 2020",
-    title: "Python developer",
-    place: "Marvell",
+    when: "2019 – 2021",
+    title: "Chip validation automation engineer",
+    place: "Marvell Semiconductor",
     detail:
-      "Management and test systems for communication products: Secure Boot at SoC level, traffic mirroring at board level, REST, TCP/IP and WebSockets.",
+      "Automated Python and Cython validation suites for chip and control-pipe features that removed 95% of manual testing, and owned board pipeline features end to end.",
   },
   {
-    when: "2016 – 2019",
-    title: "B.Sc. Computer Science",
-    place: "Holon Institute of Technology",
-    detail: "Graduated with a GPA of 90.",
+    when: "2016 – 2023",
+    title: "B.Sc. Computer Science, and two certifications",
+    place: "HIT · AWS · John Bryce",
+    detail:
+      "B.Sc. from Holon Institute of Technology (GPA 90), Architecting on AWS (2022, grade 100), Data Science & Full Stack (2023, grade 100).",
   },
   {
     when: "2012 – 2015",
-    title: "Project manager & system admin",
+    title: "IT & networking team lead",
     place: "Unit 8200",
     detail:
-      "Owned projects from inception to closure, led the team's work plans and training, and wrote Python automation tools.",
+      "Commanded a 10-person team responsible for mission-critical infrastructure, and led a 4-person rapid-response unit that kept it at 100% uptime.",
   },
 ];
 
+export const stats = [
+  { value: 2, suffix: "M+", label: "page requests a day on systems I own" },
+  { value: 90, suffix: "%", label: "less page generation time after the caching rework" },
+  { value: 100, suffix: "+", label: "editorial hours saved every week by the GenAI layer" },
+  { value: 0, suffix: "", label: "minutes of downtime moving every team to Docker" },
+];
+
 export const stack = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Express",
   "Python",
-  "PostgreSQL",
-  "Supabase",
-  "SQLite",
+  "Django",
+  "FastAPI",
+  "TypeScript",
+  "Node.js",
+  "React",
+  "AWS Lambda · SQS · RDS · ECR",
   "Docker",
-  "Vite",
-  "Vitest",
-  "GitHub Actions",
-  "Netlify",
+  "RabbitMQ",
+  "Redis",
+  "PostgreSQL",
+  "MongoDB",
+  "Supabase",
+  "LLM integration",
 ];

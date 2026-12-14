@@ -4,9 +4,9 @@ import { ease } from "../motion";
 import { profile } from "../content";
 
 const sections = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "work", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 

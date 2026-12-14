@@ -29,7 +29,7 @@ function ScrollLit({ text }: { text: string }) {
 export default function About() {
   return (
     <section id="about" className="section wrap">
-      <SectionHead index="02" title="About" />
+      <SectionHead index="03" title="About" />
       <div className="about">
         <div className="about__text">
           <ScrollLit text={about.lead} />

@@ -14,13 +14,13 @@ export default function App() {
     // reducedMotion="user": transforms are dropped for people who ask for less motion.
     <MotionConfig reducedMotion="user">
       <motion.div className="progress" style={{ scaleX: progress }} aria-hidden />
-      <a className="skip" href="#work">Skip to work</a>
+      <a className="skip" href="#experience">Skip to content</a>
       <Nav />
       <main>
         <Hero />
+        <Experience />
         <Work />
         <About />
-        <Experience />
         <Contact />
       </main>
       <div className="grain" aria-hidden />
