@@ -5,6 +5,7 @@ import Work from "./components/Work";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
+import CursorGlow from "./components/CursorGlow";
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -15,6 +16,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <motion.div className="progress" style={{ scaleX: progress }} aria-hidden />
       <a className="skip" href="#experience">Skip to content</a>
+      <CursorGlow />
       <Nav />
       <main>
         <Hero />
