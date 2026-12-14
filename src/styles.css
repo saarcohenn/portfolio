@@ -191,15 +191,34 @@ em.serif {
 .nav__label {
   position: relative;
 }
-.nav__time {
+.nav__end {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav__time {
   color: var(--muted);
+}
+.nav__resume {
+  font-size: 14px;
+  font-weight: 560;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s;
+}
+.nav__resume:hover {
+  background: var(--text);
+  color: var(--ink);
+  border-color: var(--text);
 }
 @media (max-width: 760px) {
   .nav {
     grid-template-columns: auto 1fr;
   }
-  .nav__time {
+  .nav__time,
+  .nav__end {
     display: none;
   }
   .nav nav {

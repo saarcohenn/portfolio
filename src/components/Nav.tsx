@@ -90,7 +90,12 @@ export default function Nav() {
           ))}
         </ul>
       </nav>
-      <LocalTime />
+      <div className="nav__end">
+        <LocalTime />
+        <a className="nav__resume" href={import.meta.env.BASE_URL + profile.resume} target="_blank" rel="noreferrer">
+          Resume <span aria-hidden>↓</span>
+        </a>
+      </div>
     </motion.header>
   );
 }
