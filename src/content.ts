@@ -118,7 +118,7 @@ export const experience: Role[] = [
     detail:
       "Backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
     points: [
-      "Own Tamka, the Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
+      "Own Tamka, our Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
       "Led the company-wide move from VMware to Docker and AWS ECR, with new CI/CD for every team and zero production downtime",
       "Built a provider-agnostic GenAI layer for the CMS: summaries, SEO, spell checking and tags, saving editors 100+ hours a week",
       "Built Data Sage, a schema migration platform across PostgreSQL, OracleDB and MongoDB that cut maintenance time by 70%",
@@ -134,11 +134,11 @@ export const experience: Role[] = [
       "Automated Python and Cython validation suites for chip and control-pipe features that removed 95% of manual testing, and owned board pipeline features end to end.",
   },
   {
-    when: "2016 – 2022",
-    title: "B.Sc. Computer Science, and two certifications",
-    place: "HIT · AWS · John Bryce",
+    when: "2016 – 2019",
+    title: "B.Sc. Computer Science",
+    place: "Holon Institute of Technology",
     detail:
-      "B.Sc. from Holon Institute of Technology (GPA 90), Data Science & Full Stack at John Bryce (2021, grade 100), Architecting on AWS (2022, grade 100).",
+      "Graduated with a GPA of 90. Later courses: Data Science & Full Stack at John Bryce (2021) and Architecting on AWS (2022).",
   },
   {
     when: "2012 – 2015",

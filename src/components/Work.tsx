@@ -11,21 +11,14 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   // A gentle parallax: the art drifts a little slower than the page.
   const y = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
 
-  // Spotlight that follows the pointer inside the cover only.
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
 
   return (
     <article ref={ref} className={`project ${index % 2 ? "project--flip" : ""}`} aria-labelledby={`p-${project.id}`}>
       <Reveal className="project__media">
-        <div className={`cover cover--${project.id}`} onPointerMove={onMove}>
+        <div className={`cover cover--${project.id}`}>
           <motion.div className="cover__art" style={{ y }}>
             <Cover id={project.id} />
           </motion.div>
-          <div className="cover__spot" aria-hidden />
         </div>
       </Reveal>
 
