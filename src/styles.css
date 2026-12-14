@@ -921,6 +921,7 @@ main,
 
 /* Editor-to-reader diagram in the YIT entry */
 .pipe {
+  container-type: inline-size;
   margin: 20px 0 6px;
   padding: 20px;
   border: 1px solid var(--line);
@@ -1178,4 +1179,72 @@ main,
   .avatar--contact {
     --size: 96px;
   }
+}
+
+/* The diagram switches to two columns whenever its own box is narrow. */
+@container (max-width: 700px) {
+  .pipe__path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pipe__path .pipe__node:not(:last-child)::after,
+  .pipe__path .pipe__node:not(:last-child)::before {
+    display: none;
+  }
+  .pipe__ai {
+    margin-left: 0;
+    margin-top: 14px;
+  }
+  .pipe__branch {
+    display: none;
+  }
+  .pipe .pipe__from {
+    display: inline;
+  }
+}
+
+/* One following avatar circle on wide screens (see AvatarFlow) */
+.flow {
+  --size: clamp(280px, 24vw, 360px);
+  position: fixed;
+  z-index: 2;
+  top: calc(50% - var(--size) / 2 + 24px);
+  right: max(40px, (100vw - 1200px) / 2);
+  pointer-events: none;
+  animation: flow-in 0.8s var(--ease) both;
+}
+.flow__circle {
+  --size: inherit;
+  position: relative;
+}
+.flow__circle video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.flow__circle video.is-under {
+  opacity: 1;
+  z-index: 1;
+}
+.flow__circle video.is-on {
+  opacity: 1;
+  z-index: 2;
+}
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.flow-on .avatar--inline {
+  display: none;
+}
+.flow-on .section.wrap,
+.flow-on .contact.wrap {
+  padding-right: calc(clamp(280px, 24vw, 360px) + 56px);
+}
+.flow-on .about {
+  grid-template-columns: 1fr;
+}
+.flow-on .about__portrait {
+  display: none;
 }

@@ -6,6 +6,7 @@ import About from "./components/About";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import CursorGlow from "./components/CursorGlow";
+import AvatarFlow from "./components/AvatarFlow";
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -18,6 +19,7 @@ export default function App() {
       <a className="skip" href="#experience">Skip to content</a>
       <CursorGlow />
       <Nav />
+      <AvatarFlow />
       <main>
         <Hero />
         <Experience />
