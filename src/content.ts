@@ -108,6 +108,7 @@ export type Role = {
   place: string;
   detail: string;
   points?: string[];
+  diagram?: boolean;
 };
 
 export const experience: Role[] = [
@@ -115,11 +116,12 @@ export const experience: Role[] = [
     when: "2021 – Now",
     title: "Senior software engineer",
     place: "YIT · Yedioth Tech",
+    diagram: true,
     detail:
       "Backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
     points: [
       "Own Tamka, our Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
-      "Led the company-wide move from VMware to Docker and AWS ECR, with new CI/CD for every team and zero production downtime",
+      "Led the company-wide move from VMware to Docker and AWS ECR, rebuilding the deployment pipelines and rolling CI/CD out team by team",
       "Built a provider-agnostic GenAI layer for the CMS: summaries, SEO, spell checking and tags, saving editors 100+ hours a week",
       "Built Data Sage, a schema migration platform across PostgreSQL, OracleDB and MongoDB that cut maintenance time by 70%",
       "Designed a secure file submission pipeline for investigative reporters, and event-driven queues on RabbitMQ",
@@ -145,7 +147,7 @@ export const experience: Role[] = [
     title: "IT & networking team lead",
     place: "Unit 8200",
     detail:
-      "Commanded a 10-person team responsible for mission-critical infrastructure, and led a 4-person rapid-response unit that kept it at 100% uptime.",
+      "Led a 10-person team that ran critical IT and network infrastructure, and a small rapid-response crew for incidents.",
   },
 ];
 

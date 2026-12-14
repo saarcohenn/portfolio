@@ -3,6 +3,7 @@ import { motion, useScroll } from "motion/react";
 import { experience } from "../content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
+import PipelineDiagram from "./PipelineDiagram";
 
 
 export default function Experience() {
@@ -23,6 +24,7 @@ export default function Experience() {
                 {r.title} <span className="timeline__place">· {r.place}</span>
               </h3>
               <p className="timeline__detail">{r.detail}</p>
+              {r.diagram && <PipelineDiagram />}
               {r.points && (
                 <ul className="timeline__points">
                   {r.points.map((p) => (
