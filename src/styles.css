@@ -759,13 +759,9 @@ em.serif {
   position: sticky;
   top: 110px;
 }
-.about__portrait img {
-  border-radius: var(--radius);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 40% 30%;
-  filter: grayscale(1) contrast(1.05);
-  border: 1px solid var(--line);
+.about__portrait {
+  display: flex;
+  justify-content: center;
 }
 
 /* ---------- Experience ---------- */
@@ -1036,5 +1032,150 @@ main,
 @media (prefers-reduced-motion: reduce) {
   .pipe.is-live .pipe__path .pipe__node:not(:last-child)::before {
     animation: none;
+  }
+}
+
+/* Odometer-style years in the timeline */
+.roll {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll__col {
+  display: flex;
+  flex-direction: column;
+  height: 1000%;
+}
+.roll__col > span {
+  height: 10%;
+  display: block;
+}
+
+/* Hover label swap on text links */
+.swap {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-decoration: none;
+}
+.swap > span {
+  grid-area: 1 / 1;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  padding-bottom: 6px;
+  margin-bottom: -6px;
+  transition: transform 0.4s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.swap:hover > span {
+  text-decoration-color: currentColor;
+}
+.swap > .swap__b {
+  transform: translateY(110%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .swap:hover > .swap__a,
+  .swap:focus-visible > .swap__a {
+    transform: translateY(-110%);
+  }
+  .swap:hover > .swap__b,
+  .swap:focus-visible > .swap__b {
+    transform: none;
+  }
+}
+
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+/* Avatar: one cartoon of Saar per section, popping up into its circle */
+.avatar {
+  --size: 96px;
+  display: block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #f4f3ef, #e4e2dc);
+  box-shadow: 0 0 0 1px var(--line-2), 0 0 0 7px var(--ink), 0 0 0 8.5px var(--accent),
+    0 24px 60px -24px rgba(255, 90, 54, 0.45);
+  transition: box-shadow 0.4s var(--ease);
+}
+.avatar:hover {
+  box-shadow: 0 0 0 1px var(--line-2), 0 0 0 7px var(--ink), 0 0 0 8.5px var(--accent),
+    0 28px 80px -20px rgba(255, 90, 54, 0.6);
+}
+.avatar img,
+.avatar video {
+  transition: transform 0.6s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .avatar:hover img,
+  .avatar:hover video {
+    transform: scale(1.06);
+  }
+}
+.avatar img,
+.avatar video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar--hero {
+  --size: 132px;
+  margin-bottom: 24px;
+}
+.hero {
+  position: relative;
+}
+@media (min-width: 1180px) {
+  .avatar--hero {
+    --size: 340px;
+    position: absolute;
+    left: calc(100% + clamp(32px, 5vw, 96px));
+    top: calc(50% - 170px);
+    margin: 0;
+  }
+}
+.section-head--avatar {
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+}
+.avatar--section {
+  --size: 176px;
+  margin-block: -72px -8px;
+}
+.avatar--about {
+  --size: min(380px, 80vw);
+}
+.contact__head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.avatar--contact {
+  --size: 132px;
+}
+@media (max-width: 640px) {
+  .section-head--avatar {
+    grid-template-columns: 1fr auto;
+  }
+  .section-head--avatar .section-head__note {
+    grid-row: 2;
+  }
+  .section-head--avatar .avatar--section {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    --size: 112px;
+    margin: -32px 0 0;
+  }
+  .avatar--contact {
+    --size: 96px;
   }
 }

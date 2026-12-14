@@ -61,7 +61,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 export default function Work() {
   return (
     <section id="work" className="section wrap">
-      <SectionHead title="Side projects" note="Things I build in my own time." />
+      <SectionHead title="Side projects" note="Things I build in my own time." pose="coffee" />
       <div className="projects">
         {projects.map((p, i) => (
           <ProjectRow key={p.id} project={p} index={i} />
