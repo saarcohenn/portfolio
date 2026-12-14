@@ -23,7 +23,6 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      <div className="grain" aria-hidden />
     </MotionConfig>
   );
 }

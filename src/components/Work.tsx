@@ -32,7 +32,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       <div className="project__text">
         <Reveal>
           <p className="mono project__kicker">
-            <span className="project__num">{String(index + 1).padStart(2, "0")}</span> {project.kicker}
+            {project.kicker}
           </p>
           <h3 id={`p-${project.id}`} className="project__name">
             {project.href ? (
@@ -68,7 +68,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 export default function Work() {
   return (
     <section id="work" className="section wrap">
-      <SectionHead index="02" title="Side projects" note="Built outside the day job, used by real people." />
+      <SectionHead title="Side projects" note="Things I build in my own time." />
       <div className="projects">
         {projects.map((p, i) => (
           <ProjectRow key={p.id} project={p} index={i} />
