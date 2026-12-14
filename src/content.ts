@@ -6,6 +6,7 @@ export const profile = {
   location: "Tel Aviv",
   timeZone: "Asia/Jerusalem",
   email: "saar.cohenn@gmail.com",
+  resume: "Saar_Cohen_Resume.pdf",
   links: {
     github: "https://github.com/saarcohenn",
     linkedin: "https://www.linkedin.com/in/saohen",
