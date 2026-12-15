@@ -9,7 +9,7 @@ export const profile = {
   resume: "Saar_Cohen_Resume.pdf",
   links: {
     github: "https://github.com/saarcohenn",
-    linkedin: "https://www.linkedin.com/in/saohen",
+    linkedin: "https://www.linkedin.com/in/saarcohenn/",
   },
 };
 
