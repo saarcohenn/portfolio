@@ -105,7 +105,7 @@ export const about = {
     "I build AI products end to end: the interface people touch, the agents and tools behind it, and the caching, queues and pipelines that keep it all running.",
   body: [
     "In my own apps agents propose and people approve: an agent can suggest a meal in CoTrainer or report on spending in Osh.it, but it can't change what you recorded.",
-    "Before Yedioth I spent two years at Marvell automating chip validation, and before that I led an IT and networking team in Unit 8200.",
+    "Before Yedioth I spent two years at Marvell automating chip validation, and before that I served in Unit 8200, where I later became a commander and team lead in the reserves.",
     "My side projects are small apps people run on their own machines, made for Hebrew and English. A Tel Aviv dance club runs its courses and events on one of them.",
   ],
 };
@@ -128,8 +128,8 @@ export const experience: Role[] = [
     detail:
       "AI, backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
     points: [
-      "Built the GenAI platform inside the CMS: one provider-agnostic layer for summaries, SEO, proofreading, tags, translation, text-to-speech and image enhancement, saving editors 100+ hours a week",
-      "Built 11 internal MCP servers behind strict allowlists, and multi-agent workflows for code review, QA and deployment",
+      "Built the GenAI platform inside the CMS: one provider-agnostic layer for article summaries, SEO titles and descriptions, tag suggestions, proofreading, read-aloud and image enhancement, saving editors 100+ hours a week",
+      "Build MCP servers for internal services, so Grok and other AI agents can work with the company's tools",
       "Fixed a CI/CD process where database migrations kept getting stuck: built an internal tool with a web UI and REST API that rolls schema changes out across PostgreSQL, OracleDB and MongoDB, cutting maintenance time by 70%",
       "Own the Django CMS and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
       "Led the company-wide move from VMware to Docker and AWS ECR with zero production downtime, and rolled out CI/CD team by team",
@@ -153,10 +153,10 @@ export const experience: Role[] = [
   },
   {
     when: "2012 – 2015",
-    title: "IT & networking team lead",
+    title: "IT & automation",
     place: "Unit 8200",
     detail:
-      "Led a 10-person team that ran critical IT and network infrastructure, and a small rapid-response crew for incidents.",
+      "IT support and Python automation tools during my service. In the reserves, commander and team lead in IT and networking.",
   },
 ];
 
