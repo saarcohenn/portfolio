@@ -1,12 +1,14 @@
 // Everything the page says lives here, so updating the site is editing one file.
 
+declare const __RESUME_VERSION__: string; // set in vite.config.ts
+
 export const profile = {
   name: "Saar Cohen",
   role: "Full Stack AI Engineer",
   location: "Tel Aviv",
   timeZone: "Asia/Jerusalem",
   email: "saar.cohenn@gmail.com",
-  resume: "Saar_Cohen_Resume.pdf",
+  resume: `Saar_Cohen_Resume.pdf?v=${__RESUME_VERSION__}`,
   links: {
     github: "https://github.com/saarcohenn",
     linkedin: "https://www.linkedin.com/in/saarcohenn/",
