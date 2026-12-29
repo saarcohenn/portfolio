@@ -3,6 +3,9 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { ease } from "../motion";
 import type { Project } from "../content";
 import tripplanner from "../assets/tripplanner.webp";
+import coToday from "../assets/cotrainer-main-en.webp";
+import coMeal from "../assets/cotrainer-meal.webp";
+import coWorkout from "../assets/cotrainer-workout.webp";
 
 /* Each cover is a small drawing of the idea behind the project,
    not a stock mockup. Loops only run while the cover is on screen. */
@@ -94,6 +97,17 @@ function OshitCover() {
   );
 }
 
+// Three screens from CoTrainer's design: approve a meal, today, and a set in progress.
+function CotrainerCover() {
+  return (
+    <div className="phones">
+      <img className="phones__side phones__side--l" src={coMeal} alt="CoTrainer in Hebrew: approving a meal that Claude estimated from a photo." loading="lazy" decoding="async" width={560} height={1151} />
+      <img className="phones__main" src={coToday} alt="CoTrainer in English: today's workout, with a lunch from Claude waiting for review." loading="lazy" decoding="async" width={560} height={1151} />
+      <img className="phones__side phones__side--r" src={coWorkout} alt="CoTrainer in Hebrew: logging the second set of goblet squats." loading="lazy" decoding="async" width={560} height={1151} />
+    </div>
+  );
+}
+
 const hello = ["Hello", "שלום", "Hola"];
 function HavanaCover() {
   const { ref, tick } = useLiveLoop(2200);
@@ -138,41 +152,15 @@ function HavanaCover() {
   );
 }
 
-const sectionsHe = ["כותרת ראשית", "שיעורי סלסה", "אימון אישי", "המלצות", "צרו קשר"];
-function MayCover() {
-  const { ref, tick } = useLiveLoop(2400);
-  // Backstage: sections get reordered by dragging. Here one section moves up each beat.
-  const order = [...sectionsHe];
-  const from = 1 + (tick % (order.length - 1));
-  const [item] = order.splice(from, 1);
-  order.splice(from - 1, 0, item);
-  return (
-    <div className="studio" ref={ref} dir="rtl" lang="he">
-      <div className="studio__preview">
-        <span className="studio__name serif">מאי</span>
-        <span className="studio__sub mono" dir="ltr">Backstage · draft</span>
-      </div>
-      <ul className="studio__list">
-        {order.map((s) => (
-          <motion.li layout key={s} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-            <span className="studio__grip" aria-hidden>⋮⋮</span> {s}
-          </motion.li>
-        ))}
-      </ul>
-      <span className="studio__publish" dir="ltr">Publish · {1 + (tick % 3)} pages</span>
-    </div>
-  );
-}
-
 export default function Cover({ id }: { id: Project["id"] }) {
   switch (id) {
+    case "cotrainer":
+      return <CotrainerCover />;
     case "tripplanner":
       return <TripPlannerCover />;
     case "oshit":
       return <OshitCover />;
     case "havana":
       return <HavanaCover />;
-    case "may":
-      return <MayCover />;
   }
 }

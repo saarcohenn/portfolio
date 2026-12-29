@@ -31,7 +31,7 @@ export default function PipelineDiagram() {
         <span className="pipe__branch" aria-hidden />
         <div className="pipe__node pipe__node--ai">
           <strong>AI assist <em className="pipe__from">· from the CMS</em></strong>
-          <span>summaries, SEO, spelling, tags · any model provider</span>
+          <span>text, tags, speech, images · any model provider</span>
         </div>
       </div>
       <figcaption>A simplified picture of the kind of system I work on. Names and details are left out.</figcaption>

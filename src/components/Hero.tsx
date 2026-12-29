@@ -17,8 +17,8 @@ export default function Hero() {
       <Avatar pose="wave" className="avatar--hero" />
       <h1 className="hero__name">{profile.name}</h1>
       <p className="hero__intro">
-        Backend engineer in Tel Aviv. At Yedioth Tech I work on the systems behind Ynet and Calcalist, two of Israel&apos;s largest news sites, mostly in
-        Python and AWS, and lately on how the newsroom uses LLMs.
+        Full Stack AI Engineer in Tel Aviv. At Yedioth Tech I build the AI tools and the platform behind Ynet and Calcalist, two of Israel&apos;s largest
+        news sites, from the interface to the infrastructure.
       </p>
       <p className="hero__more">
         Outside work I build small self-hosted apps and teach salsa. <BeatCounter />

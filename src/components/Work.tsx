@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { projects, type Project } from "../content";
+import { alsoBuilt, projects, type Project } from "../content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 import Cover from "./Covers";
@@ -67,6 +67,7 @@ export default function Work() {
           <ProjectRow key={p.id} project={p} index={i} />
         ))}
       </div>
+      <Reveal as="p" className="projects__also">{alsoBuilt}</Reveal>
     </section>
   );
 }

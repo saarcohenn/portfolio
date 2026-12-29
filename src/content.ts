@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Saar Cohen",
-  role: "Senior backend & infrastructure engineer",
+  role: "Full Stack AI Engineer",
   location: "Tel Aviv",
   timeZone: "Asia/Jerusalem",
   email: "saar.cohenn@gmail.com",
@@ -14,7 +14,7 @@ export const profile = {
 };
 
 export type Project = {
-  id: "oshit" | "tripplanner" | "havana" | "may";
+  id: "cotrainer" | "oshit" | "tripplanner" | "havana";
   name: string;
   kicker: string;
   summary: string;
@@ -37,10 +37,28 @@ export const projects: Project[] = [
       "Havana Desk: every dancer from first enquiry to sign-up, payment and attendance, live for the whole team",
       "Latin Events: birthday bookings with per-night rules enforced in Postgres, so two people never take the last place",
       "Hebrew, English and Spanish, right-to-left, light and dark, roles enforced by row-level security",
+      "A read-only MCP server, with a key per client, so the club's bots can ask what is on today",
     ],
-    stack: ["TypeScript", "React 19", "Supabase", "Postgres", "Netlify"],
+    stack: ["TypeScript", "React 19", "Supabase", "Postgres", "MCP", "Netlify"],
     tags: ["Private", "Multi-language"],
     year: "2026",
+  },
+  {
+    id: "cotrainer",
+    name: "CoTrainer",
+    kicker: "Open source · self-hosted",
+    summary:
+      "A fitness and nutrition log for the phone, in Hebrew and English. It has no AI of its own: you connect the agent you already use, and decide what it may do.",
+    points: [
+      "Its own MCP server: an agent can propose a meal, a class or a schedule change, and nothing counts until you approve it",
+      "Every permission is a separate switch, and the app lists what each agent did",
+      "Strength, dance, yoga, walks and swims in one log, with food data from the Israeli Ministry of Health",
+    ],
+    stack: ["TypeScript", "React", "Express", "SQLite", "MCP", "Docker"],
+    tags: ["Open source", "MCP"],
+    year: "2026",
+    href: "https://github.com/saarcohenn/cotrainer",
+    hrefLabel: "GitHub",
   },
   {
     id: "tripplanner",
@@ -68,35 +86,25 @@ export const projects: Project[] = [
     points: [
       "Reads the bi-monthly rhythm of utility bills and shows their true monthly cost",
       "Tracks instalments (תשלומים) you have committed to but not yet paid",
-      "Renames truncated merchant names once, everywhere, for every future import",
+      "Claude agents report on your spending with a closed set of tools: they can't change your data, and every run has a step limit and a recorded cost",
     ],
-    stack: ["TypeScript", "React", "Express", "SQLite", "Docker"],
+    stack: ["TypeScript", "React", "Express", "Claude API", "SQLite", "Docker"],
     tags: ["Open source", "Hebrew · English"],
     year: "2026",
     href: "https://github.com/saarcohenn/oshit",
     hrefLabel: "GitHub",
   },
-  {
-    id: "may",
-    name: "May Gur Arie",
-    kicker: "Client work",
-    summary:
-      "A Hebrew-first site for a personal trainer and salsa instructor, with Backstage: her own editor for pages, photos and scroll motion, with drafts and one-click publish.",
-    points: [
-      "Every page is a list of sections she can add, reorder, hide and restyle",
-      "Photos resized in the browser before upload, with a focus point and blur placeholder",
-      "Scroll motion per section: still, calm, playful or game",
-    ],
-    stack: ["Next.js 16", "Tailwind 4", "GSAP", "Supabase"],
-    tags: ["Client", "RTL"],
-    year: "2026",
-  },
 ];
+
+// Smaller work, one line under the projects.
+export const alsoBuilt =
+  "Also: a Hebrew-first website for a personal trainer, with a custom content editor. Next.js, Tailwind, GSAP and Supabase.";
 
 export const about = {
   lead:
-    "Most of my work is the unglamorous part of the web: caching, queues, schema migrations and deployment pipelines. More and more of it is LLMs too, wired into the tools editors use every day.",
+    "I build AI products end to end: the interface people touch, the agents and tools behind it, and the caching, queues and pipelines that keep it all running.",
   body: [
+    "In my own apps agents propose and people approve: an agent can suggest a meal in CoTrainer or report on spending in Osh.it, but it can't change what you recorded.",
     "Before Yedioth I spent two years at Marvell automating chip validation, and before that I led an IT and networking team in Unit 8200.",
     "My side projects are small apps people run on their own machines, made for Hebrew and English. A Tel Aviv dance club runs its courses and events on one of them.",
   ],
@@ -118,14 +126,15 @@ export const experience: Role[] = [
     place: "YIT · Yedioth Tech",
     diagram: true,
     detail:
-      "Backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
+      "AI, backend and infrastructure for the platform behind Ynet and Calcalist. Joined as a back-end developer in October 2021, senior since October 2024.",
     points: [
-      "Own Tamka, our Django CMS, and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
-      "Led the company-wide move from VMware to Docker and AWS ECR, rebuilding the deployment pipelines and rolling CI/CD out team by team",
-      "Built a provider-agnostic GenAI layer for the CMS: summaries, SEO, spell checking and tags, saving editors 100+ hours a week",
-      "Built Data Sage, a schema migration platform across PostgreSQL, OracleDB and MongoDB that cut maintenance time by 70%",
+      "Built the GenAI platform inside the CMS: one provider-agnostic layer for summaries, SEO, proofreading, tags, translation, text-to-speech and image enhancement, saving editors 100+ hours a week",
+      "Built 11 internal MCP servers behind strict allowlists, and multi-agent workflows for code review, QA and deployment",
+      "Fixed a CI/CD process where database migrations kept getting stuck: built an internal tool with a web UI and REST API that rolls schema changes out across PostgreSQL, OracleDB and MongoDB, cutting maintenance time by 70%",
+      "Own the Django CMS and the server-side page generator serving 2M+ requests a day; multi-layer caching (Varnish, Akamai, Cloudflare) cut page generation time by 90%",
+      "Led the company-wide move from VMware to Docker and AWS ECR with zero production downtime, and rolled out CI/CD team by team",
       "Designed a secure file submission pipeline for investigative reporters, and event-driven queues on RabbitMQ",
-      "Mentor junior and mid-level engineers",
+      "Mentor 5+ junior and mid-level engineers",
     ],
   },
   {
@@ -158,6 +167,10 @@ export const stack = [
   "TypeScript",
   "Node.js",
   "React",
+  "Next.js",
+  "LLM APIs · Claude, OpenAI, Gemini, OpenRouter",
+  "MCP servers",
+  "AI agents",
   "AWS Lambda · SQS · RDS · ECR",
   "Docker",
   "RabbitMQ",
@@ -165,5 +178,4 @@ export const stack = [
   "PostgreSQL",
   "MongoDB",
   "Supabase",
-  "LLM integration",
 ];
