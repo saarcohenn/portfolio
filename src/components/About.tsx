@@ -2,6 +2,7 @@ import { about, stack } from "../content";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 import Avatar from "./Avatar";
+import ToolChip from "./ToolChip";
 
 export default function About() {
   return (
@@ -18,9 +19,13 @@ export default function About() {
           <Reveal>
             <h3 className="mono about__stack-title">Daily tools</h3>
             <ul className="chips">
-              {stack.map((s) => (
-                <li key={s} className="chip">{s}</li>
-              ))}
+              {stack.map((s) =>
+                typeof s === "string" ? (
+                  <li key={s} className="chip">{s}</li>
+                ) : (
+                  <ToolChip key={s.label} label={s.label} items={s.items} />
+                ),
+              )}
             </ul>
           </Reveal>
         </div>

@@ -23,7 +23,7 @@ One curve (`cubic-bezier(0.22, 1, 0.36, 1)`) and a few durations, in [`src/motio
 - Hero lines rise from behind a mask on load.
 - Sections fade up once as they enter.
 - Project art drifts with a light parallax; a spotlight follows the pointer inside each cover.
-- Each cover is a live drawing of the idea: Osh.it smooths bi-monthly bills, Havana's modules update, Backstage reorders sections. Loops run only while on screen.
+- Each cover shows the idea: Osh.it smooths bi-monthly bills, Havana's modules update, CoTrainer and TripPlanner show real screens. Loops run only while on screen.
 - The About lead lights up word by word; the experience rail draws as you read.
 - The beat counter in the hero keeps a salsa count, on 1.
 - `prefers-reduced-motion` turns transforms and loops off.
