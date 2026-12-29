@@ -17,7 +17,7 @@ const nodes: { id: Id; title: string; note: string; about: string }[] = [
     id: "ai",
     title: "AI assist",
     note: "text, tags, speech, images",
-    about: "One layer for summaries, SEO, tags, translation, speech and images. It works with any model provider, so changing the model takes no deploy.",
+    about: "One layer for summaries, SEO, tags, proofreading, read-aloud and image enhancement. It works with any model provider, so changing the model takes no deploy.",
   },
   { id: "editors", title: "Editors", note: "write and publish", about: "The newsroom. The AI features save editors 100+ hours a week." },
   { id: "cms", title: "CMS", note: "content and workflow", about: "The Django system where stories are written and managed. I own it, including the AI features inside it." },
