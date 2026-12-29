@@ -160,7 +160,8 @@ export const experience: Role[] = [
   },
 ];
 
-export const stack = [
+// A plain name is one chip; a group opens on hover or tap and lists its tools.
+export const stack: (string | { label: string; items: string[] })[] = [
   "Python",
   "Django",
   "FastAPI",
@@ -168,10 +169,13 @@ export const stack = [
   "Node.js",
   "React",
   "Next.js",
-  "LLM APIs · Claude, OpenAI, Gemini, OpenRouter",
+  { label: "LLM APIs", items: ["Claude", "OpenAI", "Gemini", "OpenRouter"] },
   "MCP servers",
   "AI agents",
-  "AWS Lambda · SQS · RDS · ECR",
+  {
+    label: "AWS tools",
+    items: ["Lambda", "SQS", "EventBridge", "API Gateway", "RDS", "S3", "ECR", "SSM", "Secrets Manager", "CloudWatch"],
+  },
   "Docker",
   "RabbitMQ",
   "Redis",
